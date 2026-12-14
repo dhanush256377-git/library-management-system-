@@ -2,19 +2,24 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "http://localhost:5000/api",
+  baseURL:
+    import.meta.env.VITE_API_URL ||
+    "http://localhost:5000/api",
 });
 
 // Attach login token automatically
-API.interceptors.request.use((config) => {
-  const token = localStorage.getItem("token");
+API.interceptors.request.use(
+  (config) => {
+    const token = localStorage.getItem("token");
 
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
-  }
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
 
-  return config;
-});
+    return config;
+  },
+  (error) => Promise.reject(error)
+);
 
 // BOOK API
 export const getBooks = async (search = "") => {
@@ -71,21 +76,20 @@ export const deleteMember = async (id) => {
   return response.data;
 };
 
-
-/* BORROWING HISTORY API */
-
+// BORROWING HISTORY API
 export const getLoanHistory = async (search = "") => {
   const response = await API.get(
     `/loans?search=${encodeURIComponent(search)}`
   );
-
   return response.data;
 };
 
+// ACTIVE LOANS
 export const getActiveLoans = async () => {
   const response = await API.get("/loans/active");
   return response.data;
 };
+
 // LOAN STATISTICS API
 export const getLoanStats = async () => {
   const response = await API.get("/loans/stats");
