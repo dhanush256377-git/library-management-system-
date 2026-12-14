@@ -1,0 +1,28 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f4f6fb;
+  color: #1e293b;
+}
+
+.app {
+  min-height: 100vh;
+  padding: 40px;
+}
+
+.app h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #172554;
+  margin-bottom: 12px;
+}
+
+.app p {
+  font-size: 16px;
+  color: #64748b;
+}
