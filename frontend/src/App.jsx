@@ -195,7 +195,7 @@ function App() {
     }
   };
 
-  // Import 50 popular books with detailed error handling
+  // Import 50 popular books
   const importPopularBooks = async () => {
     if (
       !window.confirm(
@@ -246,381 +246,388 @@ function App() {
 
   return (
     <div className="app-container">
-      <aside className="sidebar">
-        <h2 className="logo">
-          Book<span>Library</span>
-        </h2>
 
-        <nav>
-          <button
-            className={activePage === "dashboard" ? "nav-active" : ""}
-            onClick={() => setActivePage("dashboard")}
-          >
-            Dashboard
+      {/* Sidebar and Main Content */}
+      <div className="app-layout">
+
+        <aside className="sidebar">
+          <h2 className="logo">
+            Book<span>Library</span>
+          </h2>
+
+          <nav>
+            <button
+              className={activePage === "dashboard" ? "nav-active" : ""}
+              onClick={() => setActivePage("dashboard")}
+            >
+              Dashboard
+            </button>
+
+            <button
+              className={activePage === "books" ? "nav-active" : ""}
+              onClick={() => setActivePage("books")}
+            >
+              Book Collection
+            </button>
+
+            <button
+              className={activePage === "addbook" ? "nav-active" : ""}
+              onClick={() => setActivePage("addbook")}
+            >
+              + Add Book
+            </button>
+
+            <button
+              className={activePage === "members" ? "nav-active" : ""}
+              onClick={() => setActivePage("members")}
+            >
+              Members
+            </button>
+
+            <button
+              className={activePage === "history" ? "nav-active" : ""}
+              onClick={() => setActivePage("history")}
+            >
+              Borrowing History
+            </button>
+
+            <button
+              className={activePage === "overdue" ? "nav-active" : ""}
+              onClick={() => setActivePage("overdue")}
+            >
+              Overdue Books
+            </button>
+
+            <button
+              className={activePage === "fines" ? "nav-active" : ""}
+              onClick={() => setActivePage("fines")}
+            >
+              Fine Management
+            </button>
+
+            <button
+              className={
+                activePage === "fine-settings" ? "nav-active" : ""
+              }
+              onClick={() => setActivePage("fine-settings")}
+            >
+              Fine Settings
+            </button>
+          </nav>
+
+          <button className="logout-button" onClick={handleLogout}>
+            Logout
           </button>
+        </aside>
 
-          <button
-            className={activePage === "books" ? "nav-active" : ""}
-            onClick={() => setActivePage("books")}
-          >
-            Book Collection
-          </button>
+        <main className="main-content">
+          <header className="topbar">
+            <div>
+              <h1>
+                {activePage === "addbook"
+                  ? "Add New Book"
+                  : activePage === "books"
+                  ? "Book Collection"
+                  : activePage === "members"
+                  ? "Member Management"
+                  : activePage === "history"
+                  ? "Borrowing History"
+                  : activePage === "overdue"
+                  ? "Overdue Books"
+                  : activePage === "fines"
+                  ? "Fine Management"
+                  : activePage === "fine-settings"
+                  ? "Fine Settings"
+                  : "Library Dashboard"}
+              </h1>
 
-          <button
-            className={activePage === "addbook" ? "nav-active" : ""}
-            onClick={() => setActivePage("addbook")}
-          >
-            + Add Book
-          </button>
-
-          <button
-            className={activePage === "members" ? "nav-active" : ""}
-            onClick={() => setActivePage("members")}
-          >
-            Members
-          </button>
-
-          <button
-            className={activePage === "history" ? "nav-active" : ""}
-            onClick={() => setActivePage("history")}
-          >
-            Borrowing History
-          </button>
-
-          <button
-            className={activePage === "overdue" ? "nav-active" : ""}
-            onClick={() => setActivePage("overdue")}
-          >
-            Overdue Books
-          </button>
-
-          <button
-            className={activePage === "fines" ? "nav-active" : ""}
-            onClick={() => setActivePage("fines")}
-          >
-            Fine Management
-          </button>
-
-          <button
-            className={
-              activePage === "fine-settings" ? "nav-active" : ""
-            }
-            onClick={() => setActivePage("fine-settings")}
-          >
-            Fine Settings
-          </button>
-        </nav>
-
-        <button className="logout-button" onClick={handleLogout}>
-          Logout
-        </button>
-      </aside>
-
-      <main className="main-content">
-        <header className="topbar">
-          <div>
-            <h1>
-              {activePage === "addbook"
-                ? "Add New Book"
-                : activePage === "books"
-                ? "Book Collection"
-                : activePage === "members"
-                ? "Member Management"
-                : activePage === "history"
-                ? "Borrowing History"
-                : activePage === "overdue"
-                ? "Overdue Books"
-                : activePage === "fines"
-                ? "Fine Management"
-                : activePage === "fine-settings"
-                ? "Fine Settings"
-                : "Library Dashboard"}
-            </h1>
-
-            <p>Welcome, {user.name}</p>
-          </div>
-
-          <div className="profile">
-            <div className="avatar">
-              {user.name?.charAt(0).toUpperCase()}
+              <p>Welcome, {user.name}</p>
             </div>
 
-            <span>{user.name}</span>
-          </div>
-        </header>
+            <div className="profile">
+              <div className="avatar">
+                {user.name?.charAt(0).toUpperCase()}
+              </div>
 
-        {activePage === "addbook" ? (
-          <AddBook
-            onBookAdded={loadBooks}
-            onCancel={() => setActivePage("books")}
-          />
-        ) : activePage === "members" ? (
-          <Members />
-        ) : activePage === "history" ? (
-          <LoanHistory />
-        ) : activePage === "overdue" ? (
-          <OverdueBooks />
-        ) : activePage === "fines" ? (
-          <FineManagement />
-        ) : activePage === "fine-settings" ? (
-          <FineSettings />
-        ) : (
-          <>
-            {activePage === "dashboard" && (
-              <>
-                <section className="stats-grid">
-                  <div className="stat-card">
-                    <h3>Total Books</h3>
-                    <h2>{books.length}</h2>
-                  </div>
+              <span>{user.name}</span>
+            </div>
+          </header>
 
-                  <div className="stat-card">
-                    <h3>Available Books</h3>
-                    <h2>{availableBooks}</h2>
-                  </div>
+          {activePage === "addbook" ? (
+            <AddBook
+              onBookAdded={loadBooks}
+              onCancel={() => setActivePage("books")}
+            />
+          ) : activePage === "members" ? (
+            <Members />
+          ) : activePage === "history" ? (
+            <LoanHistory />
+          ) : activePage === "overdue" ? (
+            <OverdueBooks />
+          ) : activePage === "fines" ? (
+            <FineManagement />
+          ) : activePage === "fine-settings" ? (
+            <FineSettings />
+          ) : (
+            <>
+              {activePage === "dashboard" && (
+                <>
+                  <section className="stats-grid">
+                    <div className="stat-card">
+                      <h3>Total Books</h3>
+                      <h2>{books.length}</h2>
+                    </div>
 
-                  <div className="stat-card">
-                    <h3>Issued Books</h3>
-                    <h2>{issuedBooks}</h2>
-                  </div>
+                    <div className="stat-card">
+                      <h3>Available Books</h3>
+                      <h2>{availableBooks}</h2>
+                    </div>
 
-                  <div className="stat-card">
-                    <h3>Total Members</h3>
-                    <h2>{memberCount}</h2>
-                  </div>
-                </section>
+                    <div className="stat-card">
+                      <h3>Issued Books</h3>
+                      <h2>{issuedBooks}</h2>
+                    </div>
 
-                <section className="stats-grid loan-stats-grid">
-                  <div className="stat-card">
-                    <h3>Total Borrowings</h3>
-                    <h2>
-                      {loadingStats ? "..." : loanStats.totalLoans}
-                    </h2>
-                  </div>
+                    <div className="stat-card">
+                      <h3>Total Members</h3>
+                      <h2>{memberCount}</h2>
+                    </div>
+                  </section>
 
-                  <div className="stat-card">
-                    <h3>Active Loans</h3>
-                    <h2>
-                      {loadingStats ? "..." : loanStats.issuedLoans}
-                    </h2>
-                  </div>
+                  <section className="stats-grid loan-stats-grid">
+                    <div className="stat-card">
+                      <h3>Total Borrowings</h3>
+                      <h2>
+                        {loadingStats ? "..." : loanStats.totalLoans}
+                      </h2>
+                    </div>
 
-                  <div className="stat-card">
-                    <h3>Returned Books</h3>
-                    <h2>
-                      {loadingStats ? "..." : loanStats.returnedLoans}
-                    </h2>
-                  </div>
+                    <div className="stat-card">
+                      <h3>Active Loans</h3>
+                      <h2>
+                        {loadingStats ? "..." : loanStats.issuedLoans}
+                      </h2>
+                    </div>
 
-                  <div className="stat-card">
-                    <h3>Overdue Books</h3>
-                    <h2>
-                      {loadingStats ? "..." : loanStats.overdueLoans}
-                    </h2>
+                    <div className="stat-card">
+                      <h3>Returned Books</h3>
+                      <h2>
+                        {loadingStats ? "..." : loanStats.returnedLoans}
+                      </h2>
+                    </div>
 
-                    <p>
-                      Loan period: {loanStats.loanPeriodDays} days
-                    </p>
+                    <div className="stat-card">
+                      <h3>Overdue Books</h3>
+                      <h2>
+                        {loadingStats ? "..." : loanStats.overdueLoans}
+                      </h2>
 
+                      <p>
+                        Loan period: {loanStats.loanPeriodDays} days
+                      </p>
+
+                      <button
+                        className="action-button"
+                        onClick={() => setActivePage("overdue")}
+                      >
+                        View Overdue
+                      </button>
+                    </div>
+                  </section>
+                </>
+              )}
+
+              <section className="books-section">
+                <div className="section-header">
+                  <h2>
+                    {activePage === "books" ? "All Books" : "Recent Books"}
+                  </h2>
+
+                  <div className="book-header-actions">
                     <button
-                      className="action-button"
-                      onClick={() => setActivePage("overdue")}
+                      type="button"
+                      onClick={importPopularBooks}
+                      style={{
+                        background: "#7c3aed",
+                        color: "#fff",
+                        marginRight: "10px",
+                      }}
                     >
-                      View Overdue
+                      Import 50 Popular Books
+                    </button>
+
+                    <button onClick={() => setActivePage("addbook")}>
+                      + Add Book
                     </button>
                   </div>
-                </section>
-              </>
-            )}
-
-            <section className="books-section">
-              <div className="section-header">
-                <h2>
-                  {activePage === "books" ? "All Books" : "Recent Books"}
-                </h2>
-
-                <div className="book-header-actions">
-                  <button
-                    type="button"
-                    onClick={importPopularBooks}
-                    style={{
-                      background: "#7c3aed",
-                      color: "#fff",
-                      marginRight: "10px",
-                    }}
-                  >
-                    Import 50 Popular Books
-                  </button>
-
-                  <button onClick={() => setActivePage("addbook")}>
-                    + Add Book
-                  </button>
                 </div>
-              </div>
 
-              <input
-                className="search-input"
-                type="text"
-                placeholder="Search books by title, author, or category..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-              />
+                <input
+                  className="search-input"
+                  type="text"
+                  placeholder="Search books by title, author, or category..."
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                />
 
-              {loadingBooks && <p>Loading books...</p>}
+                {loadingBooks && <p>Loading books...</p>}
 
-              {bookError && (
-                <p className="error-message">{bookError}</p>
-              )}
+                {bookError && (
+                  <p className="error-message">{bookError}</p>
+                )}
 
-              {!loadingBooks && !bookError && (
-                <div className="table-container">
-                  <table>
-                    <thead>
-                      <tr>
-                        <th>Title</th>
-                        <th>Author</th>
-                        <th>Category</th>
-                        <th>Status</th>
-                        <th>Issued To</th>
-                        <th>Issue Date</th>
-                        <th>Actions</th>
-                      </tr>
-                    </thead>
-
-                    <tbody>
-                      {books.length === 0 ? (
+                {!loadingBooks && !bookError && (
+                  <div className="table-container">
+                    <table>
+                      <thead>
                         <tr>
-                          <td colSpan="7">
-                            No books found. Add your first book!
-                          </td>
+                          <th>Title</th>
+                          <th>Author</th>
+                          <th>Category</th>
+                          <th>Status</th>
+                          <th>Issued To</th>
+                          <th>Issue Date</th>
+                          <th>Actions</th>
                         </tr>
-                      ) : (
-                        books.map((book) => (
-                          <tr key={book._id}>
-                            <td>{book.title}</td>
-                            <td>{book.author}</td>
-                            <td>{book.category}</td>
+                      </thead>
 
-                            <td>
-                              <span
-                                className={
-                                  book.status === "Available"
-                                    ? "status available"
-                                    : "status issued"
-                                }
-                              >
-                                {book.status}
-                              </span>
-                            </td>
-
-                            <td>{book.issuedTo?.name || "-"}</td>
-
-                            <td>
-                              {book.issueDate
-                                ? new Date(
-                                    book.issueDate
-                                  ).toLocaleDateString()
-                                : "-"}
-                            </td>
-
-                            <td>
-                              {book.status === "Available" ? (
-                                <button
-                                  className="action-button"
-                                  onClick={() => openIssueModal(book)}
-                                >
-                                  Issue
-                                </button>
-                              ) : (
-                                <button
-                                  className="action-button"
-                                  onClick={() => handleReturnBook(book)}
-                                >
-                                  Return
-                                </button>
-                              )}
-
-                              <button
-                                className="delete-button"
-                                onClick={() => handleDeleteBook(book)}
-                              >
-                                Delete
-                              </button>
+                      <tbody>
+                        {books.length === 0 ? (
+                          <tr>
+                            <td colSpan="7">
+                              No books found. Add your first book!
                             </td>
                           </tr>
-                        ))
-                      )}
-                    </tbody>
-                  </table>
-                </div>
-              )}
-            </section>
-          </>
-        )}
+                        ) : (
+                          books.map((book) => (
+                            <tr key={book._id}>
+                              <td>{book.title}</td>
+                              <td>{book.author}</td>
+                              <td>{book.category}</td>
 
-        {selectedBook && (
-          <div className="issue-modal-overlay">
-            <div className="issue-modal">
-              <h2>Issue Book</h2>
+                              <td>
+                                <span
+                                  className={
+                                    book.status === "Available"
+                                      ? "status available"
+                                      : "status issued"
+                                  }
+                                >
+                                  {book.status}
+                                </span>
+                              </td>
 
-              <p>
-                Book: <strong>{selectedBook.title}</strong>
-              </p>
+                              <td>{book.issuedTo?.name || "-"}</td>
 
-              <label htmlFor="member-select">
-                Select Registered Member
-              </label>
+                              <td>
+                                {book.issueDate
+                                  ? new Date(
+                                      book.issueDate
+                                    ).toLocaleDateString()
+                                  : "-"}
+                              </td>
 
-              <select
-                id="member-select"
-                value={selectedMember}
-                onChange={(e) => setSelectedMember(e.target.value)}
-              >
-                <option value="">-- Select Member --</option>
+                              <td>
+                                {book.status === "Available" ? (
+                                  <button
+                                    className="action-button"
+                                    onClick={() => openIssueModal(book)}
+                                  >
+                                    Issue
+                                  </button>
+                                ) : (
+                                  <button
+                                    className="action-button"
+                                    onClick={() => handleReturnBook(book)}
+                                  >
+                                    Return
+                                  </button>
+                                )}
 
-                {members.map((member) => (
-                  <option key={member._id} value={member._id}>
-                    {member.name} ({member.memberId})
-                  </option>
-                ))}
-              </select>
+                                <button
+                                  className="delete-button"
+                                  onClick={() => handleDeleteBook(book)}
+                                >
+                                  Delete
+                                </button>
+                              </td>
+                            </tr>
+                          ))
+                        )}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </section>
+            </>
+          )}
 
-              {members.length === 0 && (
-                <p className="error-message">
-                  No registered members found.
-                  Please add a member first.
+          {selectedBook && (
+            <div className="issue-modal-overlay">
+              <div className="issue-modal">
+                <h2>Issue Book</h2>
+
+                <p>
+                  Book: <strong>{selectedBook.title}</strong>
                 </p>
-              )}
 
-              <div className="issue-modal-actions">
-                <button
-                  className="action-button"
-                  onClick={handleIssueBook}
-                  disabled={issuing || members.length === 0}
-                >
-                  {issuing ? "Issuing..." : "Confirm Issue"}
-                </button>
+                <label htmlFor="member-select">
+                  Select Registered Member
+                </label>
 
-                <button
-                  className="delete-button"
-                  onClick={() => setSelectedBook(null)}
-                  disabled={issuing}
+                <select
+                  id="member-select"
+                  value={selectedMember}
+                  onChange={(e) => setSelectedMember(e.target.value)}
                 >
-                  Cancel
-                </button>
+                  <option value="">-- Select Member --</option>
+
+                  {members.map((member) => (
+                    <option key={member._id} value={member._id}>
+                      {member.name} ({member.memberId})
+                    </option>
+                  ))}
+                </select>
+
+                {members.length === 0 && (
+                  <p className="error-message">
+                    No registered members found.
+                    Please add a member first.
+                  </p>
+                )}
+
+                <div className="issue-modal-actions">
+                  <button
+                    className="action-button"
+                    onClick={handleIssueBook}
+                    disabled={issuing || members.length === 0}
+                  >
+                    {issuing ? "Issuing..." : "Confirm Issue"}
+                  </button>
+
+                  <button
+                    className="delete-button"
+                    onClick={() => setSelectedBook(null)}
+                    disabled={issuing}
+                  >
+                    Cancel
+                  </button>
+                </div>
               </div>
             </div>
-          </div>
-        )}
-      </main>
+          )}
+        </main>
+      </div>
+
+      {/* Copyright Footer at the Bottom */}
       <footer className="copyright-footer">
-  <p>
-    © {new Date().getFullYear()} Dhanush T. All Rights Reserved.
-  </p>
-  <p>
-    Library Management System | Designed & Developed by Dhanush T.
-  </p>
-</footer>
+        <p>
+          © {new Date().getFullYear()} Dhanush T. All Rights Reserved.
+        </p>
+        <p>
+          Library Management System | Designed & Developed by Dhanush T.
+        </p>
+      </footer>
     </div>
   );
 }

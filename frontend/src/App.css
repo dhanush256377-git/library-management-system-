@@ -27,8 +27,14 @@
   box-sizing: border-box;
 }
 
-body {
+html,
+body,
+#root {
+  min-height: 100%;
   margin: 0;
+}
+
+body {
   font-family: "Inter", "Segoe UI", Arial, sans-serif;
   background: var(--page-bg);
   color: #334155;
@@ -48,8 +54,15 @@ button {
 
 .app-container {
   display: flex;
+  flex-direction: column;
   min-height: 100vh;
   background: var(--page-bg);
+}
+
+.app-layout {
+  display: flex;
+  flex: 1;
+  min-height: 0;
 }
 
 /* ===== Sidebar ===== */
@@ -533,7 +546,7 @@ button {
   flex: 1;
 }
 
-/* ===== Responsive ===== */
+/* ===== Responsive: Medium Screens ===== */
 
 @media (max-width: 1200px) {
   .stats-grid {
@@ -546,8 +559,10 @@ button {
   }
 }
 
+/* ===== Responsive: Tablets ===== */
+
 @media (max-width: 850px) {
-  .app-container {
+  .app-layout {
     flex-direction: column;
   }
 
@@ -576,6 +591,8 @@ button {
     padding: 20px;
   }
 }
+
+/* ===== Responsive: Mobile ===== */
 
 @media (max-width: 600px) {
   .main-content {
@@ -625,51 +642,22 @@ button {
   .issue-modal-actions {
     flex-direction: column;
   }
-  .copyright-footer {
-  text-align: center;
-  padding: 20px;
-  margin-top: 30px;
-  background-color: #1e293b;
-  color: #ffffff;
-  font-size: 14px;
-  border-top: 1px solid #334155;
 }
 
-.copyright-footer p {
-  margin: 5px 0;
-}
+/* ===== Copyright Footer ===== */
+
 .copyright-footer {
-  text-align: center;
-  padding: 20px;
-  margin-top: auto;
-  background-color: #1e293b;
-  color: white;
-  font-size: 14px;
   width: 100%;
   box-sizing: border-box;
-}
-/* Copyright Footer at Bottom */
-.app-container {
-  min-height: 100vh;
-}
-
-.main-content {
-  display: flex;
-  flex-direction: column;
-}
-
-.copyright-footer {
-  margin-top: auto;
   text-align: center;
   padding: 20px;
+  margin-top: auto;
   background-color: #1e293b;
   color: white;
   font-size: 14px;
-  width: 100%;
   border-top: 1px solid #334155;
 }
 
 .copyright-footer p {
   margin: 5px 0;
-}
 }
