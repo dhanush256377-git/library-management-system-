@@ -648,4 +648,28 @@ button {
   width: 100%;
   box-sizing: border-box;
 }
+/* Copyright Footer at Bottom */
+.app-container {
+  min-height: 100vh;
+}
+
+.main-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.copyright-footer {
+  margin-top: auto;
+  text-align: center;
+  padding: 20px;
+  background-color: #1e293b;
+  color: white;
+  font-size: 14px;
+  width: 100%;
+  border-top: 1px solid #334155;
+}
+
+.copyright-footer p {
+  margin: 5px 0;
+}
 }
