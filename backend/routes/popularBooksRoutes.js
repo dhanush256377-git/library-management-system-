@@ -18,12 +18,9 @@ const protect = (req, res, next) => {
     }
 
     const token = authHeader.split(" ")[1];
-
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-    // Store decoded token information
     req.user = decoded;
-
     next();
   } catch (error) {
     return res.status(401).json({
@@ -38,7 +35,6 @@ router.post("/import", protect, async (req, res) => {
     let addedBooks = 0;
     let existingBooks = 0;
 
-    // Get logged-in user ID from token
     const userId = req.user.id || req.user._id || req.user.userId;
 
     if (!userId) {
@@ -48,10 +44,11 @@ router.post("/import", protect, async (req, res) => {
     }
 
     for (const book of popularBooks) {
-      // Check duplicate book
+      // Check duplicate only for the logged-in user
       const existing = await Book.findOne({
         title: book.title,
         author: book.author,
+        addedBy: userId,
       });
 
       if (existing) {
@@ -59,7 +56,7 @@ router.post("/import", protect, async (req, res) => {
         continue;
       }
 
-      // Add new book
+      // Add book to the logged-in user's collection
       await Book.create({
         title: book.title,
         author: book.author,
@@ -87,5 +84,4 @@ router.post("/import", protect, async (req, res) => {
   }
 });
 
-// Export Express router
 module.exports = router;
