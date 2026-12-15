@@ -613,6 +613,14 @@ function App() {
           </div>
         )}
       </main>
+      <footer className="copyright-footer">
+  <p>
+    © {new Date().getFullYear()} Dhanush T. All Rights Reserved.
+  </p>
+  <p>
+    Library Management System | Designed & Developed by Dhanush T.
+  </p>
+</footer>
     </div>
   );
 }

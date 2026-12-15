@@ -625,4 +625,17 @@ button {
   .issue-modal-actions {
     flex-direction: column;
   }
+  .copyright-footer {
+  text-align: center;
+  padding: 20px;
+  margin-top: 30px;
+  background-color: #1e293b;
+  color: #ffffff;
+  font-size: 14px;
+  border-top: 1px solid #334155;
+}
+
+.copyright-footer p {
+  margin: 5px 0;
+}
 }
